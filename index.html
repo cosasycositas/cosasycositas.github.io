@@ -90,6 +90,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 :root[data-theme=dark] .add{background:var(--yellow);color:var(--navy)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:var(--yellow);color:var(--navy)}}
 .add.ok{background:var(--wa);color:#fff}
+.spr{width:100%;height:100%;background-size:1000% 1000%;background-repeat:no-repeat}
+.more{display:block;margin:28px auto 0;min-height:48px;padding:0 28px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
+.more[hidden]{display:none}
 .empty{padding:40px;text-align:center;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:0 0 16px}
 </style>
@@ -98,6 +101,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <p class="note">Consultá stock y colores disponibles por WhatsApp.</p>
 <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
 <div class="grid" id="grid"></div>
+<button class="more" id="more" hidden>Ver más productos</button>
 </div></section>
 
 <style>
@@ -176,6 +180,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <button class="fab" id="fab" aria-label="Escribinos por WhatsApp" aria-expanded="false" aria-controls="wamenu"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></button>
 <div class="wamenu" id="wamenu" hidden><p>¿A qué número escribimos?</p><a href="https://wa.me/5492616411183?text=%C2%A1Hola%20cosas%20y%20cositas!">261 641-1183</a><a href="https://wa.me/5492615033665?text=%C2%A1Hola%20cosas%20y%20cositas!">261 503-3665</a></div>
 
+<script src="ut.js"></script>
 <script>
 {
 const WA='5492616411183',WA2='5492615033665';
@@ -195,7 +200,11 @@ llavero:'<circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="
 };
 const C=['#FF4F9A','#FF9B3D','#FFD23F','#5BD66A','#3FC1F2','#A47CF0','#FF5A47'];
 const P=[{"id":"p1","n":"Ventilador de pie IBEK 3 en 1 (4 aspas, 65W)","c":"Hogar","p":37100,"img":"p001.jpg"},{"id":"p2","n":"Cargador de pilas Noga USB","c":"Pilas","p":8900,"img":"p002.jpg"},{"id":"p3","n":"Pilas AA recargables Noga 2700 mAh (blíster x2)","c":"Pilas","p":8400,"img":"p003.jpg"},{"id":"p4","n":"Pilas AAA recargables Noga 1100 mAh (blíster x2)","c":"Pilas","p":5200,"img":"p004.jpg"},{"id":"p5","n":"Paquete de 4 pilas AA o AAA","c":"Pilas","p":1100,"img":"p005.jpg"},{"id":"p6","n":"Auricular Samsung calidad original","c":"Celulares","p":2000,"img":"p006.jpg"},{"id":"p7","n":"Auricular Super Bass","c":"Celulares","p":1700,"img":"p007.jpg"},{"id":"p8","n":"Cable auxiliar","c":"Celulares","p":1000,"img":"p008.jpg"},{"id":"p9","n":"Cable auxiliar reforzado","c":"Celulares","p":2100,"img":"p009.jpg"},{"id":"p10","n":"Auricular manos libres AKG","c":"Celulares","p":2400,"img":"p010.jpg"},{"id":"p11","n":"Auricular S8 suelto","c":"Celulares","p":1600,"img":"p011.jpg"},{"id":"p12","n":"Auricular Time en bolsa","c":"Celulares","p":1600,"img":"p012.jpg"},{"id":"p13","n":"Cable retráctil 3 en 1 (V8, tipo C, iPhone)","c":"Celulares","p":6000,"img":"p013.jpg"},{"id":"p14","n":"Cable C a C 240W 90° con soporte","c":"Celulares","p":6900,"img":"p014.jpg"},{"id":"p15","n":"Cable mallado tipo C","c":"Celulares","p":1900,"img":"p015.jpg"},{"id":"p16","n":"Cable de datos USB V8 Time 3.1A","c":"Celulares","p":1300,"img":"p016.jpg"},{"id":"p17","n":"Cable USB V8 3.1A en bolsa","c":"Celulares","p":1300,"img":"p017.jpg"},{"id":"p18","n":"Cable tipo C en bolsa","c":"Celulares","p":1300,"img":"p018.jpg"},{"id":"p19","n":"Cable C a C Time 1 m 45W","c":"Celulares","p":1900,"img":"p019.jpg"},{"id":"p20","n":"Cable iPhone 3.1A Time","c":"Celulares","p":1900,"img":"p020.jpg"},{"id":"p21","n":"Cable C a C 1 m","c":"Celulares","p":3300,"img":"p021.jpg"},{"id":"p22","n":"Auricular tipo C (15 Pro Max)","c":"Celulares","p":4300,"img":"p022.jpg"},{"id":"p23","n":"Auricular AKG tipo C","c":"Celulares","p":4100,"img":"p023.jpg"},{"id":"p24","n":"Auricular tipo C metálico","c":"Celulares","p":2900,"img":"p024.jpg"},{"id":"p25","n":"Cable USB iPhone certificado 1 m","c":"Celulares","p":2300,"img":"p025.jpg"},{"id":"p26","n":"Cable tipo C a Lightning 2 m","c":"Celulares","p":4300,"img":"p026.jpg"},{"id":"p27","n":"Cable tipo C a Lightning 1 m","c":"Celulares","p":2800,"img":"p027.jpg"},{"id":"p28","n":"Cabezal 20W iPhone tipo C","c":"Celulares","p":4200,"img":"p028.jpg"},{"id":"p29","n":"Cargador 15W carga rápida USB a tipo C","c":"Celulares","p":5200,"img":"p029.jpg"},{"id":"p30","n":"Cargador Time V8 2.1A con cable","c":"Celulares","p":2300,"img":"p030.jpg"},{"id":"p31","n":"Cargador Time 3.1A tipo C, 2 USB","c":"Celulares","p":3600,"img":"p031.jpg"},{"id":"p32","n":"Cargador Hytoshy tipo C 168W","c":"Celulares","p":9300,"img":"p032.jpg"},{"id":"p33","n":"Cargador ultra rápido Hytoshy 150W","c":"Celulares","p":11600,"img":"p033.jpg"},{"id":"p34","n":"Cargador USB carga rápida 45W Time","c":"Celulares","p":9300,"img":"p034.jpg"},{"id":"p35","n":"Cargador carga rápida 65W Time (PD + QC3.0)","c":"Celulares","p":9500,"img":"p035.jpg"},{"id":"p36","n":"Cargador y cable 45W + 20W Time","c":"Celulares","p":11900,"img":"p036.jpg"},{"id":"p37","n":"Holder soporte celular para auto","c":"Auto","p":6200,"img":"p037.jpg"},{"id":"p38","n":"Soporte de auto Super Pro 3 en 1","c":"Auto","p":7500,"img":"p038.jpg"},{"id":"p39","n":"Cámara de seguridad solar Jortan","c":"Seguridad","p":130000,"img":"p039.jpg"},{"id":"p40","n":"Cámara Time panorámica 360°","c":"Seguridad","p":37700,"img":"p040.jpg"},{"id":"p41","n":"Cámara IP domo Noga","c":"Seguridad","p":29300,"img":"p041.jpg"},{"id":"p42","n":"Reflector solar tipo cámara con control","c":"Seguridad","p":10400,"img":"p042.jpg"},{"id":"p43","n":"Láser multipunto de colores","c":"Luces y fiesta","p":18900,"img":"p043.jpg"},{"id":"p44","n":"Proton Suono 36 LED","c":"Luces y fiesta","p":21500,"img":"p044.jpg"},{"id":"p45","n":"Proton 6 LED RGB OM con control","c":"Luces y fiesta","p":10200,"img":"p045.jpg"},{"id":"p46","n":"Manguera LED 10 m (varios colores)","c":"Luces y fiesta","p":15900,"img":"p046.jpg"},{"id":"p47","n":"Parlante karaoke camioneta con micrófono","c":"Audio","p":37700,"img":"p047.jpg"},{"id":"p48","n":"Auto deportivo parlante BT/USB/SD","c":"Audio","p":31100,"img":"p048.jpg"},{"id":"p49","n":"Auto parlante BT/USB/FM/MP3","c":"Audio","p":29400,"img":"p049.jpg"},{"id":"p50","n":"Soporte de TV móvil 14\" a 55\"","c":"Hogar","p":12300,"img":"p050.jpg"},{"id":"p51","n":"Masajeador de vacío con ventosa","c":"Cuidado personal","p":23800,"img":"p051.jpg"},{"id":"p52","n":"Paraguas diseño infantil","c":"Lluvia","p":4600,"img":"p052.jpg"},{"id":"p53","n":"Piloto adulto para lluvia","c":"Lluvia","p":15100,"img":"p053.jpg"},{"id":"p54","n":"Piloto para niños","c":"Lluvia","p":9400,"img":"p054.jpg"}];
+if(window.U)P.push(...window.U);
 P.forEach((x,k)=>x.col=C[k%C.length]);
+const pic=(x,a)=>x.img?`<img src="${x.img}" alt="${a||''}" loading="lazy">`:`<div class="spr" role="img" aria-label="${a||''}" style="background-image:url(s${x.s}.jpg);background-position:${(x.k%10)*100/9}% ${Math.floor(x.k/10)*100/9}%"></div>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let lim=48;
 const CATS=['Todo',...new Set(P.map(x=>x.c))];
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toLocaleString('es-AR');
@@ -206,16 +215,17 @@ for(const k in cart){if(!P.find(x=>x.id===k))delete cart[k]}
 const save=()=>{try{localStorage.setItem('cyc-cart2',JSON.stringify(cart))}catch(e){}};
 function chips(){$('#chips').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
 function grid(){
-const t=q.trim().toLowerCase();
-const L=P.filter(x=>(cat==='Todo'||x.c===cat)&&(!t||x.n.toLowerCase().includes(t)));
-$('#grid').innerHTML=L.length?L.map(x=>`<article class="p"><div class="img"><img src="${x.img}" alt="${x.n.replace(/"/g,'&quot;')}" loading="lazy"></div><div class="body"><span class="cat">${x.c}</span><h3>${x.n}</h3><span class="price">${money(x.p)}</span><button class="add${cart[x.id]?' ok':''}" data-id="${x.id}">${cart[x.id]?'En tu pedido ('+cart[x.id]+')':'Agregar'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+const t=norm(q.trim());
+const L=P.filter(x=>(cat==='Todo'||x.c===cat)&&(!t||norm(x.n).includes(t)));
+$('#more').hidden=L.length<=lim;
+$('#grid').innerHTML=L.length?L.slice(0,lim).map(x=>`<article class="p"><div class="img">${pic(x,x.n.replace(/"/g,'&quot;'))}</div><div class="body"><span class="cat">${x.c}</span><h3>${x.n}</h3><span class="price">${money(x.p)}</span><button class="add${cart[x.id]?' ok':''}" data-id="${x.id}">${cart[x.id]?'En tu pedido ('+cart[x.id]+')':'Agregar'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
 }
 function drawCart(){
 const ids=Object.keys(cart);
 const n=ids.reduce((s,k)=>s+cart[k],0);
 $('#count').textContent=n;
 let tot=0;
-$('#items').innerHTML=ids.length?ids.map(k=>{const x=P.find(p=>p.id===k);tot+=x.p*cart[k];return `<div class="it"><div class="sw"><img src="${x.img}" alt=""></div><div><b>${x.n}</b><span style="color:var(--soft);font-size:14px">${money(x.p)} c/u</span></div><div class="qty"><button data-m="${k}" aria-label="Quitar uno">−</button><span style="min-width:22px;text-align:center;font-weight:700">${cart[k]}</span><button data-a="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<div class="empty">Todavía no agregaste nada.<br>¡Mirá el catálogo!</div>';
+$('#items').innerHTML=ids.length?ids.map(k=>{const x=P.find(p=>p.id===k);tot+=x.p*cart[k];return `<div class="it"><div class="sw">${pic(x)}</div><div><b>${x.n}</b><span style="color:var(--soft);font-size:14px">${money(x.p)} c/u</span></div><div class="qty"><button data-m="${k}" aria-label="Quitar uno">−</button><span style="min-width:22px;text-align:center;font-weight:700">${cart[k]}</span><button data-a="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<div class="empty">Todavía no agregaste nada.<br>¡Mirá el catálogo!</div>';
 $('#total').textContent=money(tot);
 const s=$('#send');s.setAttribute('aria-disabled',ids.length?'false':'true');
 const nom=$('#nombre').value.trim(),nota=$('#nota').value.trim();
@@ -226,8 +236,9 @@ const s2=$('#send2');s2.setAttribute('aria-disabled',ids.length?'false':'true');
 }
 function all(){chips();grid();drawCart()}
 const setOpen=o=>{document.body.classList.toggle('open',o);if(o)$('#closeCart').focus()};
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;chips();grid()}});
-$('#q').addEventListener('input',e=>{q=e.target.value;grid()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;lim=48;chips();grid()}});
+$('#q').addEventListener('input',e=>{q=e.target.value;lim=48;grid()});
+$('#more').addEventListener('click',()=>{lim+=48;grid()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;save();grid();drawCart()});
 $('#items').addEventListener('click',e=>{const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');if(a)cart[a.dataset.a]++;if(m){cart[m.dataset.m]--;if(cart[m.dataset.m]<=0)delete cart[m.dataset.m]}if(a||m){save();grid();drawCart()}});
 $('#openCart').addEventListener('click',()=>setOpen(true));
