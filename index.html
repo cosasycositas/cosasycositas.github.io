@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cosas y cositas</title>
+<meta name="claude:search" content="Tienda online de cosas y cositas, un bazar, librería y local de importados y regalería. Los visitantes ven el catálogo, filtran por categoría, arman un pedido y lo envían por WhatsApp. Diseño azul noche con letras redondeadas multicolor, estilo catálogo de tienda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, cercano, de barrio
+   IDEA: una vidriera de regalos que se mira y se pide por WhatsApp
+   PICTURE: el logo multicolor sobre azul noche, con cajas de regalo y cositas flotando
+   COLOUR and TYPE: azul noche #1E2A44, rosa, naranja, amarillo, verde, celeste, violeta; Fredoka + Nunito
+   LAYOUT: vidriera arriba, filtros, grilla de productos, carrito lateral, pie con datos */
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F3,#141B2D);--card:light-dark(#FFFFFF,#1E2A44);--ink:light-dark(#1E2A44,#F2F4F8);--soft:light-dark(#5A6478,#B9C1D3);--line:light-dark(#E7E1D6,#2E3B58);--navy:#1E2A44;--pink:#FF4F9A;--orange:#FF9B3D;--yellow:#FFD23F;--green:#5BD66A;--blue:#3FC1F2;--violet:#A47CF0;--red:#FF5A47;--wa:#1FA855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif}
+button,input,textarea{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
+.mini{font:700 26px/1 Fredoka,sans-serif;letter-spacing:-2px;white-space:nowrap}
+.mini span{mix-blend-mode:screen}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:700;cursor:pointer}
+.cartbtn b{background:var(--navy);color:#fff;border-radius:999px;padding:0 8px;font-size:14px;line-height:22px}
+</style>
+<header class="top"><div class="wrap">
+<a href="#inicio" style="text-decoration:none;color:inherit" aria-label="cosas y cositas, inicio"><div class="mini"><span style="color:#FF4F9A">c</span><span style="color:#FF9B3D">o</span><span style="color:#FFD23F">s</span><span style="color:#5BD66A">a</span><span style="color:#3FC1F2">s</span> <span style="color:#A47CF0;letter-spacing:0">y</span> <span style="color:#3FC1F2">c</span><span style="color:#A47CF0">o</span><span style="color:#FF5A47">s</span><span style="color:#FF9B3D">i</span><span style="color:#5BD66A">t</span><span style="color:#FF4F9A">a</span><span style="color:#FFD23F">s</span></div></a>
+<button class="cartbtn" id="openCart" aria-label="Ver mi pedido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mi pedido <b id="count">0</b></button>
+</div></header>
+
+<style>
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.logo{font:700 clamp(64px,11vw,140px)/.82 Fredoka,sans-serif;letter-spacing:-.07em}
+.logo span{mix-blend-mode:screen}
+.logo .y{display:block;font-size:.55em;letter-spacing:0;padding:.08em 0 .14em .9em;color:var(--violet)}
+.hero p{font-size:18px;max-width:34ch;color:#DDE3EE;margin:20px 0 24px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700}
+.scene{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.scene svg{width:100%;height:100%}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:300px;order:-1}}
+</style>
+<section class="hero band" id="inicio"><div class="wrap">
+<div>
+<h1 class="logo" aria-label="cosas y cositas"><span style="color:#FF4F9A">c</span><span style="color:#FF9B3D">o</span><span style="color:#FFD23F">s</span><span style="color:#5BD66A">a</span><span style="color:#3FC1F2">s</span><span class="y">y</span><span style="color:#3FC1F2">c</span><span style="color:#A47CF0">o</span><span style="color:#FF5A47">s</span><span style="color:#FF9B3D">i</span><span style="color:#5BD66A">t</span><span style="color:#FF4F9A">a</span><span style="color:#FFD23F">s</span></h1>
+<p>Importados, regalería, bazar y librería. Elegí lo que te guste, armá tu pedido y mandánoslo por WhatsApp.</p>
+<a class="cta" href="#catalogo">Ver productos</a>
+</div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+<ellipse cx="200" cy="350" rx="150" ry="18" fill="#000" opacity=".25"/>
+<g class="float"><rect x="70" y="170" width="170" height="170" rx="14" fill="#FF4F9A"/><rect x="70" y="170" width="170" height="40" rx="10" fill="#FF7BB3"/><rect x="140" y="170" width="30" height="170" fill="#FFD23F"/><path d="M155 170c-30-50-80-30-50-5zM155 170c30-50 80-30 50-5z" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linejoin="round"/></g>
+<g class="float" style="animation-delay:-1.5s"><rect x="250" y="240" width="100" height="100" rx="12" fill="#3FC1F2"/><rect x="250" y="240" width="100" height="26" rx="8" fill="#6FD3F7"/><rect x="290" y="240" width="20" height="100" fill="#A47CF0"/></g>
+<g class="float" style="animation-delay:-3s"><path d="M270 120h70v40a30 30 0 0 1-30 30h-10a30 30 0 0 1-30-30z" fill="#FF9B3D"/><path d="M340 132a14 14 0 0 1 0 28" fill="none" stroke="#FF9B3D" stroke-width="9"/><path d="M290 105q8-12 0-24M315 105q8-12 0-24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<circle cx="90" cy="110" r="14" fill="#5BD66A"/><circle cx="215" cy="95" r="9" fill="#FFD23F"/><rect x="40" y="250" width="18" height="18" rx="4" fill="#A47CF0" transform="rotate(20 49 259)"/><path d="M345 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFD23F"/>
+</svg>
+</div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.tools h2{margin:0;font-size:36px;line-height:1.05}
+.search{flex:1 1 240px;max-width:360px;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:24px}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.p{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.p .img{aspect-ratio:1;background:#fff}
+.p .img img{width:100%;height:100%;object-fit:contain;display:block}
+.p .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p h3{margin:0;font-size:19px;line-height:1.2;font-weight:600}
+.p .cat{font-size:13px;color:var(--soft)}
+.p .price{font-weight:700;white-space:nowrap}
+.add{margin-top:auto;min-height:44px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+:root[data-theme=dark] .add{background:var(--yellow);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:var(--yellow);color:var(--navy)}}
+.add.ok{background:var(--wa);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:0 0 16px}
+</style>
+<section class="band" id="catalogo"><div class="wrap">
+<div class="tools"><h2>Nuestros productos</h2><input class="search" id="q" type="search" placeholder="Buscar: cargador, parlante, cámara…" aria-label="Buscar productos"></div>
+<p class="note">Consultá stock y colores disponibles por WhatsApp.</p>
+<div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.how{background:var(--card);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 22px Fredoka,sans-serif;color:var(--navy)}
+.step h3{margin:0 0 4px;font-size:20px}
+.step p{margin:0;color:var(--soft)}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how"><div class="wrap">
+<h2 style="margin:0 0 24px;font-size:36px;line-height:1.05">Cómo comprar</h2>
+<div class="steps">
+<div class="step"><div class="n" style="background:var(--pink)">1</div><div><h3>Elegí</h3><p>Tocá “Agregar” en lo que te guste.</p></div></div>
+<div class="step"><div class="n" style="background:var(--yellow)">2</div><div><h3>Revisá tu pedido</h3><p>Ajustá cantidades y dejanos tu nombre.</p></div></div>
+<div class="step"><div class="n" style="background:var(--green)">3</div><div><h3>Envialo por WhatsApp</h3><p>Te respondemos para coordinar el pago y la entrega.</p></div></div>
+</div>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#DDE3EE}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+.foot h3{margin:0 0 6px;color:#fff;font-size:20px}
+.foot p{margin:0}
+.foot a{color:#fff}
+</style>
+<footer class="band foot"><div class="wrap">
+<div><h3>cosas y cositas</h3><p>Importados · bazar · librería</p></div>
+<div><h3>WhatsApp</h3><p><a href="https://wa.me/5492616411183">261 641-1183</a></p><p><a href="https://wa.me/5492615033665">261 503-3665</a></p></div>
+<div><h3>Retiro presencial</h3><p>Barrio Güemes, manzana F, casa 25</p><p>Fray Luis Beltrán</p></div>
+</div></footer>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(10,15,30,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.open .shade{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:26px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.items{flex:1;overflow-y:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .sw{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.it .sw{overflow:hidden;background:#fff;border:1px solid var(--line)}.it .sw img{width:100%;height:100%;object-fit:contain}
+.it b{display:block;line-height:1.25}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.df label{font-weight:700;font-size:14px}
+.df input,.df textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.send{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fab{position:fixed;right:16px;bottom:16px;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fab{border:0;cursor:pointer}
+.wamenu{position:fixed;right:16px;bottom:88px;z-index:26;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px;width:min(260px,calc(100vw - 32px))}
+.wamenu[hidden]{display:none}
+.wamenu p{margin:0 4px 2px;font-weight:700}
+.wamenu a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none}
+</style>
+<div id="cartRoot">
+<div class="shade" id="shade"></div>
+<aside class="drawer" aria-label="Mi pedido">
+<div class="dh"><h2>Mi pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
+<div class="items" id="items"></div>
+<div class="df">
+<div class="tot"><span>Total estimado</span><span id="total">$0</span></div>
+<label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Ej: Laura">
+<label for="nota">¿Retirás en el local o necesitás envío?</label><textarea id="nota" rows="2" placeholder="Ej: retiro en Barrio Güemes el sábado a la mañana"></textarea>
+<a class="send" id="send" href="#" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar al 261 641-1183</a>
+<a class="send" id="send2" href="#" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar al 261 503-3665</a>
+<p style="margin:0;font-size:13px;color:var(--soft)">Elegí cualquiera de los dos números. Se abre WhatsApp con tu pedido escrito, solo tenés que tocar enviar.</p>
+</div>
+</aside>
+</div>
+<button class="fab" id="fab" aria-label="Escribinos por WhatsApp" aria-expanded="false" aria-controls="wamenu"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></button>
+<div class="wamenu" id="wamenu" hidden><p>¿A qué número escribimos?</p><a href="https://wa.me/5492616411183?text=%C2%A1Hola%20cosas%20y%20cositas!">261 641-1183</a><a href="https://wa.me/5492615033665?text=%C2%A1Hola%20cosas%20y%20cositas!">261 503-3665</a></div>
+
+<script>
+{
+const WA='5492616411183',WA2='5492615033665';
+const ICON={
+taza:'<path d="M14 26h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/><path d="M54 32a9 9 0 0 1 0 18" fill="none" stroke="#fff" stroke-width="6"/>',
+termo:'<rect x="24" y="8" width="20" height="8" rx="3" fill="#fff"/><rect x="20" y="16" width="28" height="48" rx="8" fill="#fff"/><rect x="20" y="30" width="28" height="6" fill="rgba(0,0,0,.15)"/>',
+vela:'<rect x="18" y="30" width="36" height="34" rx="6" fill="#fff"/><path d="M36 28c-6-6 0-14 0-20 4 6 8 12 0 20z" fill="#FFD23F"/>',
+lampara:'<path d="M18 36a18 18 0 0 1 36 0z" fill="#fff"/><rect x="33" y="36" width="6" height="22" fill="#fff"/><rect x="22" y="58" width="28" height="6" rx="3" fill="#fff"/>',
+peluche:'<circle cx="22" cy="18" r="8" fill="#fff"/><circle cx="50" cy="18" r="8" fill="#fff"/><circle cx="36" cy="32" r="18" fill="#fff"/><ellipse cx="36" cy="58" rx="16" ry="10" fill="#fff"/><circle cx="30" cy="30" r="2.5" fill="#1E2A44"/><circle cx="42" cy="30" r="2.5" fill="#1E2A44"/>',
+regalo:'<rect x="12" y="30" width="48" height="32" rx="4" fill="#fff"/><rect x="10" y="22" width="52" height="10" rx="3" fill="#fff"/><rect x="33" y="22" width="6" height="40" fill="rgba(0,0,0,.18)"/><path d="M36 22c-8-12-20-6-12 0M36 22c8-12 20-6 12 0" fill="none" stroke="#fff" stroke-width="4"/>',
+cuaderno:'<rect x="16" y="8" width="40" height="56" rx="5" fill="#fff"/><path d="M16 18h-4M16 30h-4M16 42h-4M16 54h-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="26" y="20" width="22" height="6" rx="2" fill="rgba(0,0,0,.15)"/>',
+cartuchera:'<rect x="8" y="24" width="56" height="28" rx="12" fill="#fff"/><path d="M14 30h44" stroke="rgba(0,0,0,.2)" stroke-width="3"/><circle cx="58" cy="30" r="3" fill="#FFD23F"/>',
+difusor:'<path d="M22 34h28l-4 30H26z" fill="#fff"/><path d="M30 34l-6-26M36 34V6M42 34l6-26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+marco:'<rect x="12" y="10" width="48" height="52" rx="4" fill="#fff"/><rect x="20" y="18" width="32" height="36" fill="rgba(0,0,0,.15)"/><path d="M20 50l10-12 8 8 6-6 8 10z" fill="#fff"/>',
+botella:'<rect x="28" y="6" width="16" height="10" rx="3" fill="#fff"/><path d="M24 16h24v40a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="#fff"/>',
+llavero:'<circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="5"/><path d="M34 34l20 20M46 46l6-6M52 52l6-6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+};
+const C=['#FF4F9A','#FF9B3D','#FFD23F','#5BD66A','#3FC1F2','#A47CF0','#FF5A47'];
+const P=[{"id":"p1","n":"Ventilador de pie IBEK 3 en 1 (4 aspas, 65W)","c":"Hogar","p":37100,"img":"p001.jpg"},{"id":"p2","n":"Cargador de pilas Noga USB","c":"Pilas","p":8900,"img":"p002.jpg"},{"id":"p3","n":"Pilas AA recargables Noga 2700 mAh (blíster x2)","c":"Pilas","p":8400,"img":"p003.jpg"},{"id":"p4","n":"Pilas AAA recargables Noga 1100 mAh (blíster x2)","c":"Pilas","p":5200,"img":"p004.jpg"},{"id":"p5","n":"Paquete de 4 pilas AA o AAA","c":"Pilas","p":1100,"img":"p005.jpg"},{"id":"p6","n":"Auricular Samsung calidad original","c":"Celulares","p":2000,"img":"p006.jpg"},{"id":"p7","n":"Auricular Super Bass","c":"Celulares","p":1700,"img":"p007.jpg"},{"id":"p8","n":"Cable auxiliar","c":"Celulares","p":1000,"img":"p008.jpg"},{"id":"p9","n":"Cable auxiliar reforzado","c":"Celulares","p":2100,"img":"p009.jpg"},{"id":"p10","n":"Auricular manos libres AKG","c":"Celulares","p":2400,"img":"p010.jpg"},{"id":"p11","n":"Auricular S8 suelto","c":"Celulares","p":1600,"img":"p011.jpg"},{"id":"p12","n":"Auricular Time en bolsa","c":"Celulares","p":1600,"img":"p012.jpg"},{"id":"p13","n":"Cable retráctil 3 en 1 (V8, tipo C, iPhone)","c":"Celulares","p":6000,"img":"p013.jpg"},{"id":"p14","n":"Cable C a C 240W 90° con soporte","c":"Celulares","p":6900,"img":"p014.jpg"},{"id":"p15","n":"Cable mallado tipo C","c":"Celulares","p":1900,"img":"p015.jpg"},{"id":"p16","n":"Cable de datos USB V8 Time 3.1A","c":"Celulares","p":1300,"img":"p016.jpg"},{"id":"p17","n":"Cable USB V8 3.1A en bolsa","c":"Celulares","p":1300,"img":"p017.jpg"},{"id":"p18","n":"Cable tipo C en bolsa","c":"Celulares","p":1300,"img":"p018.jpg"},{"id":"p19","n":"Cable C a C Time 1 m 45W","c":"Celulares","p":1900,"img":"p019.jpg"},{"id":"p20","n":"Cable iPhone 3.1A Time","c":"Celulares","p":1900,"img":"p020.jpg"},{"id":"p21","n":"Cable C a C 1 m","c":"Celulares","p":3300,"img":"p021.jpg"},{"id":"p22","n":"Auricular tipo C (15 Pro Max)","c":"Celulares","p":4300,"img":"p022.jpg"},{"id":"p23","n":"Auricular AKG tipo C","c":"Celulares","p":4100,"img":"p023.jpg"},{"id":"p24","n":"Auricular tipo C metálico","c":"Celulares","p":2900,"img":"p024.jpg"},{"id":"p25","n":"Cable USB iPhone certificado 1 m","c":"Celulares","p":2300,"img":"p025.jpg"},{"id":"p26","n":"Cable tipo C a Lightning 2 m","c":"Celulares","p":4300,"img":"p026.jpg"},{"id":"p27","n":"Cable tipo C a Lightning 1 m","c":"Celulares","p":2800,"img":"p027.jpg"},{"id":"p28","n":"Cabezal 20W iPhone tipo C","c":"Celulares","p":4200,"img":"p028.jpg"},{"id":"p29","n":"Cargador 15W carga rápida USB a tipo C","c":"Celulares","p":5200,"img":"p029.jpg"},{"id":"p30","n":"Cargador Time V8 2.1A con cable","c":"Celulares","p":2300,"img":"p030.jpg"},{"id":"p31","n":"Cargador Time 3.1A tipo C, 2 USB","c":"Celulares","p":3600,"img":"p031.jpg"},{"id":"p32","n":"Cargador Hytoshy tipo C 168W","c":"Celulares","p":9300,"img":"p032.jpg"},{"id":"p33","n":"Cargador ultra rápido Hytoshy 150W","c":"Celulares","p":11600,"img":"p033.jpg"},{"id":"p34","n":"Cargador USB carga rápida 45W Time","c":"Celulares","p":9300,"img":"p034.jpg"},{"id":"p35","n":"Cargador carga rápida 65W Time (PD + QC3.0)","c":"Celulares","p":9500,"img":"p035.jpg"},{"id":"p36","n":"Cargador y cable 45W + 20W Time","c":"Celulares","p":11900,"img":"p036.jpg"},{"id":"p37","n":"Holder soporte celular para auto","c":"Auto","p":6200,"img":"p037.jpg"},{"id":"p38","n":"Soporte de auto Super Pro 3 en 1","c":"Auto","p":7500,"img":"p038.jpg"},{"id":"p39","n":"Cámara de seguridad solar Jortan","c":"Seguridad","p":130000,"img":"p039.jpg"},{"id":"p40","n":"Cámara Time panorámica 360°","c":"Seguridad","p":37700,"img":"p040.jpg"},{"id":"p41","n":"Cámara IP domo Noga","c":"Seguridad","p":29300,"img":"p041.jpg"},{"id":"p42","n":"Reflector solar tipo cámara con control","c":"Seguridad","p":10400,"img":"p042.jpg"},{"id":"p43","n":"Láser multipunto de colores","c":"Luces y fiesta","p":18900,"img":"p043.jpg"},{"id":"p44","n":"Proton Suono 36 LED","c":"Luces y fiesta","p":21500,"img":"p044.jpg"},{"id":"p45","n":"Proton 6 LED RGB OM con control","c":"Luces y fiesta","p":10200,"img":"p045.jpg"},{"id":"p46","n":"Manguera LED 10 m (varios colores)","c":"Luces y fiesta","p":15900,"img":"p046.jpg"},{"id":"p47","n":"Parlante karaoke camioneta con micrófono","c":"Audio","p":37700,"img":"p047.jpg"},{"id":"p48","n":"Auto deportivo parlante BT/USB/SD","c":"Audio","p":31100,"img":"p048.jpg"},{"id":"p49","n":"Auto parlante BT/USB/FM/MP3","c":"Audio","p":29400,"img":"p049.jpg"},{"id":"p50","n":"Soporte de TV móvil 14\" a 55\"","c":"Hogar","p":12300,"img":"p050.jpg"},{"id":"p51","n":"Masajeador de vacío con ventosa","c":"Cuidado personal","p":23800,"img":"p051.jpg"},{"id":"p52","n":"Paraguas diseño infantil","c":"Lluvia","p":4600,"img":"p052.jpg"},{"id":"p53","n":"Piloto adulto para lluvia","c":"Lluvia","p":15100,"img":"p053.jpg"},{"id":"p54","n":"Piloto para niños","c":"Lluvia","p":9400,"img":"p054.jpg"}];
+P.forEach((x,k)=>x.col=C[k%C.length]);
+const CATS=['Todo',...new Set(P.map(x=>x.c))];
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toLocaleString('es-AR');
+const svg=(i)=>`<svg viewBox="0 0 72 72" aria-hidden="true">${ICON[i]}</svg>`;
+let cat='Todo',q='',cart={};
+try{cart=JSON.parse(localStorage.getItem('cyc-cart2')||'{}')||{}}catch(e){cart={}}
+for(const k in cart){if(!P.find(x=>x.id===k))delete cart[k]}
+const save=()=>{try{localStorage.setItem('cyc-cart2',JSON.stringify(cart))}catch(e){}};
+function chips(){$('#chips').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
+function grid(){
+const t=q.trim().toLowerCase();
+const L=P.filter(x=>(cat==='Todo'||x.c===cat)&&(!t||x.n.toLowerCase().includes(t)));
+$('#grid').innerHTML=L.length?L.map(x=>`<article class="p"><div class="img"><img src="${x.img}" alt="${x.n.replace(/"/g,'&quot;')}" loading="lazy"></div><div class="body"><span class="cat">${x.c}</span><h3>${x.n}</h3><span class="price">${money(x.p)}</span><button class="add${cart[x.id]?' ok':''}" data-id="${x.id}">${cart[x.id]?'En tu pedido ('+cart[x.id]+')':'Agregar'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+}
+function drawCart(){
+const ids=Object.keys(cart);
+const n=ids.reduce((s,k)=>s+cart[k],0);
+$('#count').textContent=n;
+let tot=0;
+$('#items').innerHTML=ids.length?ids.map(k=>{const x=P.find(p=>p.id===k);tot+=x.p*cart[k];return `<div class="it"><div class="sw"><img src="${x.img}" alt=""></div><div><b>${x.n}</b><span style="color:var(--soft);font-size:14px">${money(x.p)} c/u</span></div><div class="qty"><button data-m="${k}" aria-label="Quitar uno">−</button><span style="min-width:22px;text-align:center;font-weight:700">${cart[k]}</span><button data-a="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<div class="empty">Todavía no agregaste nada.<br>¡Mirá el catálogo!</div>';
+$('#total').textContent=money(tot);
+const s=$('#send');s.setAttribute('aria-disabled',ids.length?'false':'true');
+const nom=$('#nombre').value.trim(),nota=$('#nota').value.trim();
+let msg='¡Hola cosas y cositas! Quiero hacer este pedido:\n\n'+ids.map(k=>{const x=P.find(p=>p.id===k);return `• ${cart[k]} x ${x.n} (${money(x.p)} c/u)`}).join('\n')+`\n\nTotal estimado: ${money(tot)}`;
+if(nom)msg+=`\nNombre: ${nom}`;if(nota)msg+=`\nEntrega: ${nota}`;
+s.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const s2=$('#send2');s2.setAttribute('aria-disabled',ids.length?'false':'true');s2.href=`https://wa.me/${WA2}?text=${encodeURIComponent(msg)}`;
+}
+function all(){chips();grid();drawCart()}
+const setOpen=o=>{document.body.classList.toggle('open',o);if(o)$('#closeCart').focus()};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;chips();grid()}});
+$('#q').addEventListener('input',e=>{q=e.target.value;grid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;save();grid();drawCart()});
+$('#items').addEventListener('click',e=>{const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');if(a)cart[a.dataset.a]++;if(m){cart[m.dataset.m]--;if(cart[m.dataset.m]<=0)delete cart[m.dataset.m]}if(a||m){save();grid();drawCart()}});
+$('#openCart').addEventListener('click',()=>setOpen(true));
+$('#closeCart').addEventListener('click',()=>setOpen(false));
+$('#shade').addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+$('#nombre').addEventListener('input',drawCart);$('#nota').addEventListener('input',drawCart);
+all();
+const fab=$('#fab'),wm=$('#wamenu');
+const setWa=o=>{wm.hidden=!o;fab.setAttribute('aria-expanded',o)};
+fab.addEventListener('click',e=>{e.stopPropagation();setWa(wm.hidden)});
+document.addEventListener('click',e=>{if(!wm.hidden&&!wm.contains(e.target))setWa(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setWa(false)});
+}
+</script>
+</body>
+</html>
